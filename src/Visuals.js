@@ -1,0 +1,74 @@
+import { Link } from 'react-router-dom';
+
+function Visuals() {
+  const DOWNLOAD_LINK = 'https://drive.google.com/drive/folders/1I5RleE_zAGvwh-JOqYaizVX6wfFkm-Di';
+
+  const Navigation = () => (
+    <nav className="ff-nav">
+        <div className="ff-brand">
+            <img src="/logo192.png" alt="FlexFit logo" className="ff-logo" />
+            <span>FlexFit</span>
+        </div>
+        <div className="ff-actions">
+            <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
+            <Link className="ff-btn ghost" to="/guide">User Guide</Link>
+            <Link className="ff-btn ghost" to="/#features">Features</Link>
+            <Link className="ff-btn ghost" to="/#how-it-works">How it works</Link>
+            <a className="ff-btn primary" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
+        </div>
+    </nav>
+  );
+
+  return (
+    <div className="flexfit">
+        <header className="ff-hero">
+            <Navigation />
+            <div className="ff-container" style={{paddingTop: '60px', paddingBottom: '30px'}}>
+                <h1>Visuals and Diagrams</h1>
+                <p className="ff-subtitle">Dive into the technical breakdown of how FlexFit tracks and corrects your form.</p>
+            </div>
+        </header>
+
+        <main>
+            <section className="ff-section alt">
+                <div className="ff-container">
+                    <h2>System Architecture</h2>
+                    <p className="ff-lead">
+                        Understanding the overall structure and interactions within the FlexFit application.
+                    </p>
+                    <div className="ff-cards">
+                        <div className="ff-card">
+                            <img src="/FlexFit Context Diagram.png" alt="Context Level Diagram" />
+                            <h3>Context Level Diagram</h3>
+                            <p>An overview of the FlexFit application's primary external entities and their interactions.</p>
+                        </div>
+                        <div className="ff-card">
+                            <img src="/FlexFit Level 1 DFD.png" alt="Level 1 Diagram" />
+                            <h3>Level 1 Data Flow Diagram</h3>
+                            <p>A breakdown of the main processes within the FlexFit application and how data flows between them.</p>
+                        </div>
+                        <div className="ff-card">
+                            <img src="/FlexFit Use Case Diagram.png" alt="Use Case Diagram" />
+                            <h3>Use Case Diagram</h3>
+                            <p>Illustrates the different functionalities users can perform within the FlexFit application.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer className="ff-footer">
+            <div className="ff-container">
+                <div className="foot-left">© {new Date().getFullYear()} FlexFit</div>
+                <div className="foot-right">
+                    <Link to="/">Home</Link>
+                    <Link to="/guide">User Guide</Link>
+                    <a href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+  );
+}
+
+export default Visuals;
