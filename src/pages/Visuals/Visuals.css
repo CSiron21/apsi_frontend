@@ -1,0 +1,53 @@
+/* Visuals page specific styles */
+
+.visuals-section-padding {
+  padding-top: 60px;
+  padding-bottom: 30px;
+}
+
+/* Ensure full background coverage and no white bezel */
+.flexfit {
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(124,58,237,0.15), transparent 60%),
+              radial-gradient(800px 400px at 90% 10%, rgba(34,211,238,0.12), transparent 60%),
+              #0b0e14;
+}
+
+/* Override the default grid layout for visuals page */
+.ff-cards {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 30px !important;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Make cards bigger and better for images */
+.ff-card {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* Make images larger and show full size */
+.ff-card img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .ff-cards {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+  
+  .ff-card img {
+    width: 100% !important;
+  }
+}

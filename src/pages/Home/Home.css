@@ -1,0 +1,36 @@
+/* Home page specific styles */
+
+.pose-skeleton .kp {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #00ff88;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.pose-skeleton .kp:nth-child(1) {
+  left: 20%;
+  top: 15%;
+}
+
+.pose-skeleton .kp:nth-child(2) {
+  left: 35%;
+  top: 28%;
+}
+
+.pose-skeleton .kp:nth-child(3) {
+  left: 50%;
+  top: 20%;
+}
+
+.pose-skeleton .kp:nth-child(4) {
+  left: 65%;
+  top: 30%;
+}
+
+.pose-skeleton .kp:nth-child(5) {
+  left: 80%;
+  top: 18%;
+}

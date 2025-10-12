@@ -1,0 +1,128 @@
+/* Guide page specific styles */
+
+.guide-image-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.app-loading-crop-window {
+  width: 100%;
+  max-width: 250px;
+  height: auto; /* Let height adjust to image proportions */
+  overflow: visible; /* Don't crop the image */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05); /* Subtle background */
+}
+
+.app-loading-image {
+  width: 100%;
+  height: auto; /* Maintain original aspect ratio */
+  object-fit: contain; /* Show full image without cropping */
+  object-position: center;
+  display: block;
+  border-radius: 10px;
+}
+
+.guide-section-padding {
+  padding-top: 60px;
+  padding-bottom: 30px;
+}
+
+.guide-card {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.guide-feature-list {
+  grid-template-columns: 1fr;
+  max-width: 600px;
+  text-align: left;
+}
+
+.guide-lead {
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto 15px;
+}
+
+.guide-image-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+  width: 100%;
+  max-width: none; /* Remove max-width constraint */
+  margin-left: auto;
+  margin-right: auto;
+  overflow: visible; /* Ensure no clipping */
+}
+
+.guide-image {
+  max-width: none !important; /* Remove any max-width constraints */
+  width: auto !important; /* Let image use its natural width */
+  height: auto !important; /* Let image use its natural height */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  object-fit: contain !important; /* Ensure full image is visible */
+  display: block;
+  margin: 0 auto; /* Center the image */
+}
+
+/* Override App.css conflicting styles */
+.guide-image-container .app-loading-crop-window {
+  width: 100% !important;
+  max-width: 250px !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.guide-image-container .app-loading-image {
+  object-fit: contain !important;
+  object-position: center !important;
+  height: auto !important;
+}
+
+/* Specific override for guide images to prevent cropping */
+.guide-image-gallery .guide-image {
+  max-width: none !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  overflow: visible !important;
+}
+
+/* Responsive styles for guide images */
+@media (max-width: 768px) {
+  .guide-image-container {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+  
+  .guide-image-container .app-loading-crop-window {
+    max-width: 220px !important;
+    height: auto !important;
+  }
+  
+  .guide-image-gallery {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .guide-image-container .app-loading-crop-window {
+    max-width: 180px !important;
+    height: auto !important;
+  }
+}

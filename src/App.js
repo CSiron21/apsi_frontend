@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Home from './Home';
-import Visuals from './Visuals';
-import Guide from './Guide';
+import Home from './pages/Home/Home';
+import Visuals from './pages/Visuals/Visuals';
+import Guide from './pages/Guide/Guide';
 import './App.css';
 
 function App() {
