@@ -105,27 +105,151 @@
 @media (max-width: 560px) {
   .ff-cards { grid-template-columns: 1fr; }
   .ff-hero-copy h1 { font-size: 36px; }
+
+/* --- 1. Guide Image Cropping Classes (For Step 1 in Guide.js) --- */
+
+/* Outer container for centering the crop window */
+.guide-image-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
 }
 
-/* make wrapper fill viewport and push footer to bottom */
-.flexfit {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+/* The fixed-size viewport (the actual crop window) */
+.app-loading-crop-window {
+    width: 250px; 
+    height: 380px; 
+    overflow: hidden; /* Hides content outside this box */
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* allow main content to expand so footer is pinned */
-main {
-  flex: 1 1 auto;
+/* Image styling within the crop window */
+.app-loading-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image fills the container */
+    object-position: left center; /* Anchors to the left to capture the black bar/dot */
+    display: block;
 }
 
-/* prevent footer from contributing extra gap */
-.ff-footer {
-  margin: 0;
-  padding-bottom: 0;
+/* --- 2. Existing Desktop/Tablet Media Queries --- */
+
+@media (max-width: 980px) {
+  .ff-hero-grid { grid-template-columns: 1fr; }
+  .ff-cards { grid-template-columns: 1fr 1fr; }
+  .ff-feature-list { grid-template-columns: 1fr; }
+  .ff-steps { grid-template-columns: 1fr; }
 }
 
-/* fallback body background so no white shows if wrapper is short */
-body {
-  background: var(--bg);
+@media (max-width: 560px) {
+  .ff-cards { grid-template-columns: 1fr; }
+  .ff-hero-copy h1 { font-size: 36px; }
 }
+
+
+/* --- 3. NEW MOBILE MEDIA QUERY: Small Screens (< 768px) --- */
+@media (max-width: 768px) {
+    
+    /* Global Padding and Headings */
+    .ff-container {
+        padding-left: 15px !important; 
+        padding-right: 15px !important;
+    }
+    
+    /* Navigation: Stack vertically */
+    .ff-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 15px;
+    }
+
+    .ff-brand {
+        margin-bottom: 10px;
+    }
+    
+    .ff-actions {
+        flex-direction: column;
+        align-items: stretch; 
+        width: 100%;
+        gap: 5px; /* Tighten up the gap between buttons */
+    }
+
+    /* Make buttons full width */
+    .ff-actions .ff-btn {
+        text-align: center;
+        width: 100%;
+        margin: 5px 0 !important; /* Override inline/desktop margins */
+    }
+    
+    /* Hero Section Adjustments */
+    .ff-hero-copy h1 {
+        font-size: 36px;
+    }
+    
+    .ff-hero-grid {
+        padding: 30px 20px 40px; 
+    }
+
+    /* Footer: Stack vertically */
+    .ff-footer .ff-container { 
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .ff-footer .foot-right {
+        margin-top: 10px;
+    }
+    
+    .ff-footer .foot-right a {
+        margin: 0 5px;
+    }
+}
+/* Make guide images responsive */
+.guide-image-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.app-loading-crop-window {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* keeps a proper shape on all devices */
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.app-loading-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* use contain to prevent cropping */
+}
+
+/* Improve responsiveness on small screens */
+@media (max-width: 768px) {
+  .ff-card {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .guide-image-container {
+    max-width: 100%;
+  }
+
+  .app-loading-crop-window {
+    aspect-ratio: auto;
+  }
+
+  .app-loading-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+}
+

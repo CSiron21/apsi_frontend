@@ -58,7 +58,7 @@ function Home() {
                   <div className="kp" style={{left:'80%',top:'18%'}} />
                 </div>
                 <div className="ff-score">
-                  <span>Form Score </span>
+                  <span>Form Score</span>
                   <strong>92%</strong>
                 </div>
               </div>
