@@ -8,7 +8,7 @@ function Visuals() {
   const Navigation = () => (
     <nav className="ff-nav">
         <div className="ff-brand">
-            <img src="/flexfit_logo.jpg" alt="FlexFit logo" className="ff-logo" />
+            <img src="/flexfit_logo.png" alt="FlexFit logo" className="ff-logo" />
             <span>FlexFit</span>
         </div>
         <div className="ff-actions">

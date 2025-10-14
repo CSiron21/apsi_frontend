@@ -1,3 +1,21 @@
+/* Logout button style */
+.ff-btn.logout {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.35);      
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 0.5rem 1.2rem;
+  margin-left: 1.5rem;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.ff-btn.logout:hover, .ff-btn.logout:focus {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  box-shadow: 0 12px 32px rgba(220, 38, 38, 0.45);
+  transform: translateY(-2px);
+}
 /* Home page specific styles */
 
 /* Hero section */

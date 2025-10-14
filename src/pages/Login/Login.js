@@ -1,16 +1,28 @@
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { loginUser } from '../../services/SupabaseClient';
 import './Login.css';
 
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
+    const [errorMessage, setErrorMessage] = useState('');
     const navigate = useNavigate();
 
-    const handleLogin = (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
+
+        const { user, error } = await loginUser(email, password);
+
+        if (error) {
+            setErrorMessage(error.message || 'Failed to login. Please check your credentials.');
+            return;
+        }
+        setErrorMessage(''); 
+
+        console.log('Logged in user:', user);
         navigate('/home');
     };
 
@@ -65,6 +77,11 @@ const Login = () => {
                                 )}
                             </button>
                         </div>
+                        {errorMessage && (
+                            <div className="error-message">
+                                {errorMessage}
+                            </div>
+                        )}
                     </div>
                     <div className="register-link-container">
                         <span>Don't have an account? </span>

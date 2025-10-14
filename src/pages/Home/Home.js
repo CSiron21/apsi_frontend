@@ -1,23 +1,37 @@
-import { Link } from 'react-router-dom';
+
+import { Link, useNavigate } from 'react-router-dom';
+import { supabase } from '../../services/SupabaseClient';
 import './Home.css';
 
 function Home() {
   const DOWNLOAD_LINK = 'https://drive.google.com/drive/folders/1I5RleE_zAGvwh-JOqYaizVX6wfFkm-Di';
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    navigate('/');
+  };
 
   // Helper component for navigation to DRY up the code
   const Navigation = () => (
     <nav className="ff-nav">
-        <div className="ff-brand">
-            <img src="/flexfit_logo.png" alt="FlexFit logo" className="ff-logo" />
-            <span>FlexFit</span>
-        </div>
-        <div className="ff-actions">
-            <a className="ff-btn ghost" href="#features">Features</a>
-            <a className="ff-btn ghost" href="#how-it-works">How it works</a>
-            <Link className="ff-btn ghost" to="/guide">User Guide</Link>
-            <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
-            <a className="ff-btn primary" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
-        </div>
+      <div className="ff-brand" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <img src="/flexfit_logo.png" alt="FlexFit logo" className="ff-logo" />
+        <span>FlexFit</span>
+        <button
+          className="ff-btn logout"
+          onClick={handleLogout}
+        >
+          Logout
+        </button>
+      </div>
+      <div className="ff-actions">
+        <a className="ff-btn ghost" href="#features">Features</a>
+        <a className="ff-btn ghost" href="#how-it-works">How it works</a>
+        <Link className="ff-btn ghost" to="/guide">User Guide</Link>
+        <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
+        <a className="ff-btn primary" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
+      </div>
     </nav>
   );
 
