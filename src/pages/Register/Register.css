@@ -5,7 +5,7 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: radial-gradient(1200px 600px at 20% -10%, rgba(124,58,237,0.15), transparent 60%),
+    background: radial-gradient(1200px 600px at 20% -10%, rgba(46, 125, 89, 0.15), transparent 60%),
                 radial-gradient(800px 400px at 90% 10%, rgba(34,211,238,0.12), transparent 60%),
                 var(--bg);
 }
@@ -17,7 +17,7 @@
     padding: 2rem;
     width: 100%;
     max-width: 400px;
-    box-shadow: 0 20px 60px rgba(124,58,237,0.15);
+    box-shadow: 0 20px 60px rgba(46, 125, 89, 0.15);
 }
 
 .register-card h2 {
@@ -86,7 +86,7 @@
 .register-button {
     width: 100%;
     padding: 0.875rem;
-    background: linear-gradient(135deg, var(--accent), #a855f7);
+    background: linear-gradient(135deg, var(--accent), #3FA97A);
     border: none;
     border-radius: 12px;
     color: var(--text);
@@ -98,7 +98,7 @@
 
 .register-button:hover {
     transform: translateY(-1px);
-    box-shadow: 0 12px 40px rgba(124,58,237,0.45);
+    box-shadow: 0 12px 40px rgba(46, 125, 89, 0.45);
 }
 
 .register-link-container {

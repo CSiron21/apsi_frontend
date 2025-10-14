@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { HashLink } from 'react-router-hash-link';
 import './Guide.css';
 
 function Guide() {
@@ -11,10 +12,10 @@ function Guide() {
             <span>FlexFit</span>
         </div>
         <div className="ff-actions">
-            <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
+            <HashLink className="ff-btn ghost" to="/home#features">Features</HashLink>
+            <HashLink className="ff-btn ghost" to="/home#how-it-works">How it works</HashLink>
             <Link className="ff-btn ghost" to="/guide">User Guide</Link>
-            <Link className="ff-btn ghost" to="/#features">Features</Link>
-            <Link className="ff-btn ghost" to="/#how-it-works">How it works</Link>
+            <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
             <a className="ff-btn primary" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
         </div>
     </nav>
@@ -193,8 +194,10 @@ function Guide() {
             <div className="ff-container">
                 <div className="foot-left">© {new Date().getFullYear()} FlexFit</div>
                 <div className="foot-right">
-                    <Link to="/">Home</Link>
+                    <HashLink to="home#features">Features</HashLink>
+                    <HashLink to="home#how-it-works">How it works</HashLink>
                     <Link to="/visuals">Visuals</Link>
+                    <Link to="/guide">User Guide</Link>
                     <a href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
                 </div>
             </div>

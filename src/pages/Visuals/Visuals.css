@@ -8,7 +8,7 @@
 /* Ensure full background coverage and no white bezel */
 .flexfit {
   min-height: 100vh;
-  background: radial-gradient(1200px 600px at 20% -10%, rgba(124,58,237,0.15), transparent 60%),
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(46, 125, 89, 0.15), transparent 60%),
               radial-gradient(800px 400px at 90% 10%, rgba(34,211,238,0.12), transparent 60%),
               #0b0e14;
 }

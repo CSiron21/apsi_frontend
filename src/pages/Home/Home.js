@@ -8,14 +8,14 @@ function Home() {
   const Navigation = () => (
     <nav className="ff-nav">
         <div className="ff-brand">
-            <img src="/flexfit_logo.jpg" alt="FlexFit logo" className="ff-logo" />
+            <img src="/flexfit_logo.png" alt="FlexFit logo" className="ff-logo" />
             <span>FlexFit</span>
         </div>
         <div className="ff-actions">
-            <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
-            <Link className="ff-btn ghost" to="/guide">User Guide</Link>
             <a className="ff-btn ghost" href="#features">Features</a>
             <a className="ff-btn ghost" href="#how-it-works">How it works</a>
+            <Link className="ff-btn ghost" to="/guide">User Guide</Link>
+            <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
             <a className="ff-btn primary" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
         </div>
     </nav>
@@ -42,29 +42,7 @@ function Home() {
               <div className="metric"><span className="value">86.7%</span><span className="label">Squat accuracy</span></div>
             </div>
           </div>
-          <div className="ff-hero-visual">
-            <div className="ff-phone">
-              <img
-                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop"
-                alt="Athlete training"
-                className="ff-hero-img"
-              />
-              <div className="ff-overlay-card">
-                <div className="pose-skeleton">
-                  {/* Static visualized keypoints */}
-                  <div className="kp" />
-                  <div className="kp" />
-                  <div className="kp" />
-                  <div className="kp" />
-                  <div className="kp" />
-                </div>
-                <div className="ff-score">
-                  <span>Form Score</span>
-                  <strong>92%</strong>
-                </div>
-              </div>
-            </div>
-          </div>
+
         </div>
       </header>
 
@@ -155,10 +133,10 @@ function Home() {
         <div className="ff-container">
           <div className="foot-left">© {new Date().getFullYear()} FlexFit</div>
           <div className="foot-right">
-            <Link to="/visuals">Visuals</Link>
-            <Link to="/guide">User Guide</Link>
             <a href="#features">Features</a>
             <a href="#how-it-works">How it works</a>
+            <Link to="/visuals">Visuals</Link>
+            <Link to="/guide">User Guide</Link>
             <a href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
           </div>
         </div>
