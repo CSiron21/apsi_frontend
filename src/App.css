@@ -214,33 +214,14 @@
   .ff-cards { grid-template-columns: 1fr; }
   .ff-hero-copy h1 { font-size: 36px; }
 
-/* --- 1. Guide Image Cropping Classes (For Step 1 in Guide.js) --- */
-
-/* Outer container for centering the crop window */
-.guide-image-container {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 15px;
-}
 
 /* The fixed-size viewport (the actual crop window) */
 .app-loading-crop-window {
     width: 250px; 
     height: 380px; 
-    overflow: hidden; /* Hides content outside this box */
+    overflow: hidden; 
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Image styling within the crop window */
-.app-loading-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensures the image fills the container */
-    object-position: left center; /* Anchors to the left to capture the black bar/dot */
-    display: block;
 }
 
 /* --- 2. Existing Desktop/Tablet Media Queries --- */
@@ -344,12 +325,6 @@
         margin: 0 5px;
     }
 }
-/* Make guide images responsive */
-.guide-image-container {
-  width: 100%;
-  max-width: 400px;
-  margin: 0 auto;
-}
 
 .app-loading-crop-window {
   width: 100%;
@@ -359,12 +334,6 @@
   background: rgba(255, 255, 255, 0.05);
 }
 
-.app-loading-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* use contain to prevent cropping */
-}
-
 /* Improve responsiveness on small screens */
 @media (max-width: 768px) {
   .ff-card {
@@ -372,18 +341,8 @@
     padding: 10px;
   }
 
-  .guide-image-container {
-    max-width: 100%;
-  }
-
   .app-loading-crop-window {
     aspect-ratio: auto;
-  }
-
-  .app-loading-image {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
   }
 }
 

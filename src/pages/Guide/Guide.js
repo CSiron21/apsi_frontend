@@ -85,7 +85,7 @@ function Guide() {
                         <h3>1. Preparing the App</h3>
                         
                         <div className="guide-image-container">
-                            <div className="app-loading-crop-window">
+                            <div>
                                 <img
                                     src="/app loading.PNG"
                                     alt="App launch screenshot"
@@ -97,7 +97,7 @@ function Guide() {
                         <ul className="ff-feature-list guide-feature-list">
                             <li>
                                 <span className="fi">➡️</span>
-                                Launch **FlexFit** and allow camera access when prompted.
+                                Launch "FlexFit" and allow camera access when prompted.
                             </li>
                             <li>
                                 <span className="fi">⏳</span>
@@ -137,7 +137,7 @@ function Guide() {
                         <ul className="ff-feature-list guide-feature-list">
                             <li>
                                 <span className="fi">👆</span>
-                                Tap the **burger icon** (three lines) at the lower left of the screen.
+                                Tap the "burger icon" (three lines) at the lower left of the screen.
                             </li>
                             <li>
                                 <span className="fi">↔️</span>
@@ -159,11 +159,11 @@ function Guide() {
                         <ul className="ff-feature-list guide-feature-list">
                             <li>
                                 <span className="fi">▶️</span>
-                                Tap **Start** to begin tracking. Feedback begins immediately.
+                                Tap "Start" to begin tracking. Feedback begins immediately.
                             </li>
                             <li>
                                 <span className="fi">⏹️</span>
-                                Tap **Stop** to end the session at any time.
+                                Tap "Stop" to end the session at any time.
                             </li>
                         </ul>
                     </div>
@@ -172,16 +172,16 @@ function Guide() {
                     <div className="ff-card guide-card">
                         <h3>5. Understanding Feedback</h3>
                         <div className="guide-image-gallery">
-                            <img src="/app use example.png" alt="Feedback screen with score and overlay" className="guide-image" />
+                            <img src="/app use example.png" alt="Feedback screen with score and overlay" className="app-loading-image" />
                         </div>
                         <ul className="ff-feature-list guide-feature-list">
                             <li>
                                 <span className="fi">💯</span>
-                                **Percentage Score:** Shows exercise accuracy in percentage format.
+                                Percentage Score: Shows exercise accuracy in percentage format.
                             </li>
                             <li>
                                 <span className="fi">🚦</span>
-                                **Color Indicator:**
+                                Color Indicator:
                                 <ul>
                                     <li>Red – Poor form</li>
                                     <li>Yellow – Moderate form</li>
@@ -190,11 +190,11 @@ function Guide() {
                             </li>
                             <li>
                                 <span className="fi">🗣️</span>
-                                **Text Guidance:** Provides live instructions.
+                                Text Guidance: Provides live instructions.
                             </li>
                             <li>
                                 <span className="fi">💀</span>
-                                **Skeletal Overlay:** Highlights body parts.
+                                Skeletal Overlay: Highlights body parts.
                             </li>
                         </ul>
                     </div>
