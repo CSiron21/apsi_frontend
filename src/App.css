@@ -1,46 +1,154 @@
-/* FlexFit Landing Styles */
-
+/* Global Styles */
 :root {
   --bg: #0b0e14;
   --card: #111525;
   --muted: #98a2b3;
   --text: #e6e8ef;
-  --accent: #7c3aed; /* violet-600 */
-  --accent-2: #22d3ee; /* cyan-400 */
-  --ring: rgba(124, 58, 237, 0.4);
+    --accent: #2E7D59; /* green */
+    --accent-2: #22d3ee; /* cyan-400 */
+    --ring: rgba(46, 125, 89, 0.4); /* green ring */
 }
 
+/* Global container and utilities */
+.ff-container { 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 0 20px; 
+}
+
+/* Base layout */
 .flexfit {
-  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  color: var(--text);
-  background: radial-gradient(1200px 600px at 20% -10%, rgba(124,58,237,0.15), transparent 60%),
-              radial-gradient(800px 400px at 90% 10%, rgba(34,211,238,0.12), transparent 60%),
-              var(--bg);
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(1200px 600px at 20% -10%, rgba(46, 125, 89, 0.15), transparent 60%),
+                radial-gradient(800px 400px at 90% 10%, rgba(34,211,238,0.12), transparent 60%),
+                var(--bg);
 }
 
-/* Nav */
+/* Navigation */
 .ff-nav {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 24px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
-.ff-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.2px; }
-.ff-logo { width: 50px; height: 50px; border-radius: 8px; }
-.ff-actions { display: flex; gap: 10px; }
 
-.ff-btn { border: 1px solid transparent; color: var(--text); text-decoration: none; padding: 10px 14px; border-radius: 12px; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
-.ff-btn:hover { transform: translateY(-1px); }
-.ff-btn.primary { background: linear-gradient(135deg, var(--accent), #a855f7); box-shadow: 0 10px 30px rgba(124,58,237,.35); }
-.ff-btn.primary:hover { box-shadow: 0 12px 40px rgba(124,58,237,.45); }
-.ff-btn.ghost { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); }
-.ff-btn.lg { padding: 14px 18px; border-radius: 14px; font-weight: 600; }
+.ff-brand { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    font-weight: 800; 
+    letter-spacing: 0.2px; 
+}
+
+.ff-logo { 
+    width: 50px; 
+    height: 50px; 
+    border-radius: 8px; 
+}
+
+.ff-actions { 
+    display: flex; 
+    gap: 10px; 
+}
+
+/* Buttons */
+.ff-btn { 
+    border: 1px solid transparent; 
+    color: var(--text); 
+    text-decoration: none; 
+    padding: 10px 14px; 
+    border-radius: 12px; 
+    transition: transform .2s ease, background .2s ease, border-color .2s ease; 
+}
+
+.ff-btn:hover { 
+    transform: translateY(-1px); 
+}
+
+.ff-btn.primary { 
+    background: linear-gradient(135deg, var(--accent), #3FA97A); 
+    box-shadow: 0 10px 30px rgba(46, 125, 89, 0.35); 
+}
+
+.ff-btn.primary:hover { 
+    box-shadow: 0 12px 40px rgba(46, 125, 89, 0.45); 
+}
+
+.ff-btn.ghost { 
+    background: rgba(255,255,255,0.06); 
+    border-color: rgba(255,255,255,0.1); 
+}
+
+.ff-btn.lg { 
+    padding: 14px 18px; 
+    border-radius: 14px; 
+    font-weight: 600; 
+}
+
+/* Responsive navigation */
+@media (max-width: 768px) {
+    .ff-container {
+        padding-left: 15px !important; 
+        padding-right: 15px !important;
+    }
+    
+    .ff-nav {
+        flex-direction: column;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .ff-brand {
+        margin-bottom: 5px;
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .ff-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .ff-actions .ff-btn {
+        text-align: center;
+        width: auto;
+        min-width: 120px;
+        flex: 0 1 auto;
+        margin: 0 !important;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .ff-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+    
+    .ff-actions .ff-btn {
+        width: calc(50% - 6px);
+        min-width: 0;
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+    
+    .ff-actions .ff-btn.primary {
+        width: 100%;
+        margin-top: 4px !important;
+    }
+}
 
 /* Hero */
-.ff-hero { padding: 10px 0 40px; position: relative; overflow: hidden; }
-.ff-hero-grid { max-width: 1100px; margin: 0 auto; padding: 30px 20px 60px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+.ff-hero { padding: 10px 0 10px; position: relative; overflow: hidden; }
+.ff-hero-grid { max-width: 1100px; margin: 0 auto; padding: 30px 20px 10px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
 .ff-hero-copy h1 { font-size: 48px; line-height: 1.08; margin: 0 0 12px; letter-spacing: -0.02em; }
 .ff-subtitle { color: var(--muted); font-size: 18px; margin: 0 0 22px; }
 .ff-cta { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
@@ -60,7 +168,7 @@
 .ff-score strong { font-size: 26px; }
 
 /* Sections */
-.ff-section { padding: 70px 0; }
+.ff-section { padding: 20px 0; }
 .ff-section.alt { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0) 40%), radial-gradient(600px 300px at 90% 0%, rgba(124,58,237,0.06), transparent 60%); }
 .ff-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 .ff-lead { color: var(--muted); font-size: 18px; max-width: 900px; }
@@ -68,7 +176,7 @@
 /* Cards */
 .ff-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
 .ff-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-.ff-card:hover { transform: translateY(-3px); border-color: rgba(124,58,237,0.45); box-shadow: 0 20px 60px rgba(124,58,237,0.15); }
+.ff-card:hover { transform: translateY(-3px); border-color: rgba(46, 125, 89, 0.45); box-shadow: 0 20px 60px rgba(46, 125, 89, 0.15); }
 .ff-card img { width: 100%; height: 180px; object-fit: cover; display: block; background-color: white; }
 .ff-card h3 { margin: 14px 14px 4px; }
 .ff-card p { margin: 0 14px 16px; color: var(--muted); }
@@ -81,13 +189,13 @@
 /* Steps */
 .ff-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
 .ff-step { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 16px; }
-.ff-step .num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), #a855f7); margin-bottom: 8px; font-weight: 700; }
+.ff-step .num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), #3FA97A); margin-bottom: 8px; font-weight: 700; }
 .ff-step p { color: var(--muted); }
 
 /* CTA band */
 .ff-cta-band { padding: 60px 0; background: radial-gradient(800px 200px at 30% 0%, rgba(34,211,238,0.1), transparent 60%), linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); }
 .ff-container.band { text-align: center; }
-.ff-container.band p { color: var(--muted); margin-top: 6px; }
+.ff-container.band p { color: var(--muted); margin-top: 6px; padding-bottom: 10px; }
 
 /* Footer */
 .ff-footer { padding: 26px 0; }
@@ -106,33 +214,14 @@
   .ff-cards { grid-template-columns: 1fr; }
   .ff-hero-copy h1 { font-size: 36px; }
 
-/* --- 1. Guide Image Cropping Classes (For Step 1 in Guide.js) --- */
-
-/* Outer container for centering the crop window */
-.guide-image-container {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 15px;
-}
 
 /* The fixed-size viewport (the actual crop window) */
 .app-loading-crop-window {
     width: 250px; 
     height: 380px; 
-    overflow: hidden; /* Hides content outside this box */
+    overflow: hidden; 
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Image styling within the crop window */
-.app-loading-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensures the image fills the container */
-    object-position: left center; /* Anchors to the left to capture the black bar/dot */
-    display: block;
 }
 
 /* --- 2. Existing Desktop/Tablet Media Queries --- */
@@ -152,7 +241,6 @@
 
 /* --- 3. NEW MOBILE MEDIA QUERY: Small Screens (< 768px) --- */
 @media (max-width: 768px) {
-    
     /* Global Padding and Headings */
     .ff-container {
         padding-left: 15px !important; 
@@ -162,26 +250,55 @@
     /* Navigation: Stack vertically */
     .ff-nav {
         flex-direction: column;
-        align-items: flex-start;
-        padding: 15px 15px;
+        padding: 15px;
+        gap: 12px;
     }
 
     .ff-brand {
-        margin-bottom: 10px;
+        margin-bottom: 5px;
+        justify-content: center;
+        width: 100%;
     }
     
     .ff-actions {
-        flex-direction: column;
-        align-items: stretch; 
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
         width: 100%;
-        gap: 5px; /* Tighten up the gap between buttons */
+        gap: 8px;
     }
 
-    /* Make buttons full width */
+    /* Adjust button widths */
     .ff-actions .ff-btn {
         text-align: center;
-        width: 100%;
-        margin: 5px 0 !important; /* Override inline/desktop margins */
+        width: auto;
+        min-width: 120px;
+        flex: 0 1 auto;
+        margin: 0 !important;
+        white-space: nowrap;
+    }
+    
+    /* For smaller screens (iPhone SE, etc) */
+    @media (max-width: 480px) {
+        .ff-actions {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .ff-actions .ff-btn {
+            width: calc(50% - 6px);
+            min-width: 0;
+            font-size: 0.9rem;
+            padding: 8px 12px;
+        }
+        
+        /* Only make the primary button full width */
+        .ff-actions .ff-btn.primary {
+            width: 100%;
+            margin-top: 4px !important;
+        }
     }
     
     /* Hero Section Adjustments */
@@ -208,12 +325,6 @@
         margin: 0 5px;
     }
 }
-/* Make guide images responsive */
-.guide-image-container {
-  width: 100%;
-  max-width: 400px;
-  margin: 0 auto;
-}
 
 .app-loading-crop-window {
   width: 100%;
@@ -223,12 +334,6 @@
   background: rgba(255, 255, 255, 0.05);
 }
 
-.app-loading-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* use contain to prevent cropping */
-}
-
 /* Improve responsiveness on small screens */
 @media (max-width: 768px) {
   .ff-card {
@@ -236,18 +341,8 @@
     padding: 10px;
   }
 
-  .guide-image-container {
-    max-width: 100%;
-  }
-
   .app-loading-crop-window {
     aspect-ratio: auto;
-  }
-
-  .app-loading-image {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
   }
 }
 

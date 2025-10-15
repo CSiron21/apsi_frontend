@@ -22,6 +22,7 @@
 }
 
 .app-loading-image {
+  max-width: 200px;
   width: 100%;
   height: auto; /* Maintain original aspect ratio */
   object-fit: contain; /* Show full image without cropping */
@@ -70,11 +71,12 @@
 
 .guide-image {
   max-width: none !important; /* Remove any max-width constraints */
-  width: auto !important; /* Let image use its natural width */
+  width: 100% !important; /* Let image use its natural width */
   height: auto !important; /* Let image use its natural height */
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   object-fit: contain !important; /* Ensure full image is visible */
+  object-position: center;
   display: block;
   margin: 0 auto; /* Center the image */
 }
@@ -87,7 +89,7 @@
   overflow: visible !important;
 }
 
-.guide-image-container .app-loading-image {
+.guide-image-container {
   object-fit: contain !important;
   object-position: center !important;
   height: auto !important;
@@ -117,6 +119,12 @@
   .guide-image-gallery {
     max-width: 100%;
     padding: 0 10px;
+  }
+
+  .app-loading-image {
+    width: 160px;
+    height: 100%;
+    object-fit: contain;
   }
 }
 

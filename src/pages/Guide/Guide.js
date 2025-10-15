@@ -1,21 +1,43 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { HashLink } from 'react-router-hash-link';
+import { supabase } from '../../services/SupabaseClient';
 import './Guide.css';
 
 function Guide() {
-  const DOWNLOAD_LINK = 'https://drive.google.com/drive/folders/1I5RleE_zAGvwh-JOqYaizVX6wfFkm-Di';
+    const navigate = useNavigate();
+
+    const downloadApk = () => {
+        const link =  document.createElement('a');
+        link.href = 'flexfit.apk';
+        link.download = 'flexfit.apk';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    };
+
+    const handleLogout = async () => {
+        await supabase.auth.signOut();
+        navigate('/');
+    };
 
   const Navigation = () => (
     <nav className="ff-nav">
         <div className="ff-brand">
-            <img src="/flexfit_logo.jpg" alt="FlexFit logo" className="ff-logo" />
+            <img src="/flexfit_logo.png" alt="FlexFit logo" className="ff-logo" />
             <span>FlexFit</span>
+            <a className="ff-btn logout" onClick={handleLogout}>Logout</a>          
         </div>
         <div className="ff-actions">
-            <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
+            <HashLink className="ff-btn ghost" to="/home#features">Features</HashLink>
+            <HashLink className="ff-btn ghost" to="/home#how-it-works">How it works</HashLink>
             <Link className="ff-btn ghost" to="/guide">User Guide</Link>
-            <Link className="ff-btn ghost" to="/#features">Features</Link>
-            <Link className="ff-btn ghost" to="/#how-it-works">How it works</Link>
-            <a className="ff-btn primary" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
+            <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
+            <a className="ff-btn primary" href='#' onClick={
+            (e) => {
+                e.preventDefault();
+                downloadApk();
+            }
+            }>Download</a>
         </div>
     </nav>
   );
@@ -63,7 +85,7 @@ function Guide() {
                         <h3>1. Preparing the App</h3>
                         
                         <div className="guide-image-container">
-                            <div className="app-loading-crop-window">
+                            <div>
                                 <img
                                     src="/app loading.PNG"
                                     alt="App launch screenshot"
@@ -75,7 +97,7 @@ function Guide() {
                         <ul className="ff-feature-list guide-feature-list">
                             <li>
                                 <span className="fi">➡️</span>
-                                Launch **FlexFit** and allow camera access when prompted.
+                                Launch "FlexFit" and allow camera access when prompted.
                             </li>
                             <li>
                                 <span className="fi">⏳</span>
@@ -115,7 +137,7 @@ function Guide() {
                         <ul className="ff-feature-list guide-feature-list">
                             <li>
                                 <span className="fi">👆</span>
-                                Tap the **burger icon** (three lines) at the lower left of the screen.
+                                Tap the "burger icon" (three lines) at the lower left of the screen.
                             </li>
                             <li>
                                 <span className="fi">↔️</span>
@@ -137,11 +159,11 @@ function Guide() {
                         <ul className="ff-feature-list guide-feature-list">
                             <li>
                                 <span className="fi">▶️</span>
-                                Tap **Start** to begin tracking. Feedback begins immediately.
+                                Tap "Start" to begin tracking. Feedback begins immediately.
                             </li>
                             <li>
                                 <span className="fi">⏹️</span>
-                                Tap **Stop** to end the session at any time.
+                                Tap "Stop" to end the session at any time.
                             </li>
                         </ul>
                     </div>
@@ -150,16 +172,16 @@ function Guide() {
                     <div className="ff-card guide-card">
                         <h3>5. Understanding Feedback</h3>
                         <div className="guide-image-gallery">
-                            <img src="/app use example.png" alt="Feedback screen with score and overlay" className="guide-image" />
+                            <img src="/app use example.png" alt="Feedback screen with score and overlay" className="app-loading-image" />
                         </div>
                         <ul className="ff-feature-list guide-feature-list">
                             <li>
                                 <span className="fi">💯</span>
-                                **Percentage Score:** Shows exercise accuracy in percentage format.
+                                Percentage Score: Shows exercise accuracy in percentage format.
                             </li>
                             <li>
                                 <span className="fi">🚦</span>
-                                **Color Indicator:**
+                                Color Indicator:
                                 <ul>
                                     <li>Red – Poor form</li>
                                     <li>Yellow – Moderate form</li>
@@ -168,11 +190,11 @@ function Guide() {
                             </li>
                             <li>
                                 <span className="fi">🗣️</span>
-                                **Text Guidance:** Provides live instructions.
+                                Text Guidance: Provides live instructions.
                             </li>
                             <li>
                                 <span className="fi">💀</span>
-                                **Skeletal Overlay:** Highlights body parts.
+                                Skeletal Overlay: Highlights body parts.
                             </li>
                         </ul>
                     </div>
@@ -185,7 +207,12 @@ function Guide() {
             <div className="ff-container band">
                 <h2>Ready to improve your technique?</h2>
                 <p>Download FlexFit and train with confidence.</p>
-                <a className="ff-btn primary lg" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download FlexFit</a>
+                <a className="ff-btn primary lg" href='#' onClick={
+                (e) => {
+                    e.preventDefault();
+                    downloadApk();
+                }
+                }>Download FlexFit</a>                
             </div>
         </section>
 
@@ -193,9 +220,16 @@ function Guide() {
             <div className="ff-container">
                 <div className="foot-left">© {new Date().getFullYear()} FlexFit</div>
                 <div className="foot-right">
-                    <Link to="/">Home</Link>
+                    <HashLink to="home#features">Features</HashLink>
+                    <HashLink to="home#how-it-works">How it works</HashLink>
                     <Link to="/visuals">Visuals</Link>
-                    <a href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
+                    <Link to="/guide">User Guide</Link>
+                    <a href='#' onClick={
+                    (e) => {
+                        e.preventDefault();
+                        downloadApk();
+                    }
+                    }>Download</a>
                 </div>
             </div>
         </footer>

@@ -1,23 +1,45 @@
-import { Link } from 'react-router-dom';
+
+import { Link, useNavigate } from 'react-router-dom';
+import { supabase } from '../../services/SupabaseClient';
 import './Home.css';
 
 function Home() {
-  const DOWNLOAD_LINK = 'https://drive.google.com/drive/folders/1I5RleE_zAGvwh-JOqYaizVX6wfFkm-Di';
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    navigate('/');
+  };
+
+  const downloadApk = () => {
+    const link =  document.createElement('a');
+    link.href = 'flexfit.apk';
+    link.download = 'flexfit.apk';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   // Helper component for navigation to DRY up the code
   const Navigation = () => (
     <nav className="ff-nav">
-        <div className="ff-brand">
-            <img src="/flexfit_logo.jpg" alt="FlexFit logo" className="ff-logo" />
-            <span>FlexFit</span>
-        </div>
-        <div className="ff-actions">
-            <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
-            <Link className="ff-btn ghost" to="/guide">User Guide</Link>
-            <a className="ff-btn ghost" href="#features">Features</a>
-            <a className="ff-btn ghost" href="#how-it-works">How it works</a>
-            <a className="ff-btn primary" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
-        </div>
+      <div className="ff-brand" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <img src="/flexfit_logo.png" alt="FlexFit logo" className="ff-logo" />
+        <span>FlexFit</span>
+        <a className="ff-btn logout" onClick={handleLogout}>Logout</a>
+      </div>
+      <div className="ff-actions">
+        <a className="ff-btn ghost" href="#features">Features</a>
+        <a className="ff-btn ghost" href="#how-it-works">How it works</a>
+        <Link className="ff-btn ghost" to="/guide">User Guide</Link>
+        <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
+        <a className="ff-btn primary" onClick={
+          (e) => {
+            e.preventDefault();
+            downloadApk();
+          }
+        }>Download</a>
+      </div>
     </nav>
   );
 
@@ -33,7 +55,12 @@ function Home() {
               AI-powered guidance using MoveNet skeletal tracking and 1D CNNs to help you lift safer and smarter.
             </p>
             <div className="ff-cta">
-              <a className="ff-btn primary lg" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download the App</a>
+              <a className="ff-btn primary lg" href='#' onClick={
+                (e) => {
+                  e.preventDefault();
+                  downloadApk();
+                }
+              }>Download the App</a>
               <a className="ff-btn ghost lg" href="#summary">Learn more</a>
             </div>
             <div className="ff-metrics">
@@ -42,29 +69,7 @@ function Home() {
               <div className="metric"><span className="value">86.7%</span><span className="label">Squat accuracy</span></div>
             </div>
           </div>
-          <div className="ff-hero-visual">
-            <div className="ff-phone">
-              <img
-                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop"
-                alt="Athlete training"
-                className="ff-hero-img"
-              />
-              <div className="ff-overlay-card">
-                <div className="pose-skeleton">
-                  {/* Static visualized keypoints */}
-                  <div className="kp" />
-                  <div className="kp" />
-                  <div className="kp" />
-                  <div className="kp" />
-                  <div className="kp" />
-                </div>
-                <div className="ff-score">
-                  <span>Form Score</span>
-                  <strong>92%</strong>
-                </div>
-              </div>
-            </div>
-          </div>
+
         </div>
       </header>
 
@@ -146,7 +151,12 @@ function Home() {
           <div className="ff-container band">
             <h2>Ready to lift smarter?</h2>
             <p>Download FlexFit and get AI guidance for safer, stronger training.</p>
-            <a className="ff-btn primary lg" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download FlexFit</a>
+            <a className="ff-btn primary lg" href='#' onClick={
+              (e) => {
+                e.preventDefault();
+                downloadApk();
+              }
+              }>Download FlexFit</a>
           </div>
         </section>
       </main>
@@ -155,11 +165,16 @@ function Home() {
         <div className="ff-container">
           <div className="foot-left">© {new Date().getFullYear()} FlexFit</div>
           <div className="foot-right">
-            <Link to="/visuals">Visuals</Link>
-            <Link to="/guide">User Guide</Link>
             <a href="#features">Features</a>
             <a href="#how-it-works">How it works</a>
-            <a href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
+            <Link to="/visuals">Visuals</Link>
+            <Link to="/guide">User Guide</Link>
+            <a href='#' onClick={
+              (e) => {
+                e.preventDefault();
+                downloadApk();
+              }
+            }>Download</a>
           </div>
         </div>
       </footer>

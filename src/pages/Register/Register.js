@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { registerUser } from '../../services/SupabaseClient';
 import './Register.css';
 
 const Register = () => {
@@ -8,11 +9,31 @@ const Register = () => {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [errorMessage, setErrorMessage] = useState('');
     const navigate = useNavigate();
 
-    const handleRegister = (e) => {
+    const handleRegister = async (e) => {
         e.preventDefault();
-        alert('Register button clicked!');
+        setErrorMessage('');
+
+        if (password !== confirmPassword) {
+            setErrorMessage('Passwords do not match');
+            return;
+        }
+
+        try {
+            const { user, error } = await registerUser(email, password);
+
+            if (error) {
+                setErrorMessage(error.message || 'Failed to register. Please try again.');
+                return
+            }
+
+            console.log('Registered user:', user);
+            navigate('/');
+        } catch (error) {
+            setErrorMessage(error.message || 'Failed to register. Please try again.');
+        }
     };
 
     const handleLogin = () => {
@@ -96,6 +117,11 @@ const Register = () => {
                                 )}
                             </button>
                         </div>
+                        {errorMessage && (
+                            <div className="error-message">
+                                {errorMessage}
+                            </div>
+                        )}
                     </div>
                     <div className="register-link-container">
                         <span>Already have an account? </span>

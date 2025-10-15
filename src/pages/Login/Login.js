@@ -1,22 +1,60 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { loginUser, supabase } from '../../services/SupabaseClient';
 import './Login.css';
 
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
+    const [errorMessage, setErrorMessage] = useState('');
+    const [checkingSession, setCheckingSession] = useState(true);
     const navigate = useNavigate();
 
-    const handleLogin = (e) => {
+    useEffect (() => {
+        const handleSession = async () => {
+            const {data: { session }} = await supabase.auth.getSession();
+            if (session) {
+                console.log('Active session found. User is already logged in.');
+                navigate('/home', {replace: true});
+            } else {
+                await supabase.auth.signOut();
+                console.log('No active session found. User signed out.');
+            }
+            setCheckingSession(false);
+        };
+
+        handleSession();
+    }, [navigate]);
+
+
+    const handleLogin = async (e) => {
         e.preventDefault();
+
+        const { user, error } = await loginUser(email, password);
+
+        if (error) {
+            setErrorMessage(error.message || 'Failed to login. Please check your credentials.');
+            return;
+        }
+        setErrorMessage(''); 
+
+        console.log('Logged in user:', user);
         navigate('/home');
     };
 
     const handleRegister = () => {
         navigate('/register');
     };
+
+    if (checkingSession) {
+        return (
+            <div className="loading-screen">
+                <img src="/flexfit_loading.gif" alt="Loading..." style={{ width: 120, height: 120 }} />
+            </div>
+        );
+    }
 
 
     return (
@@ -65,6 +103,11 @@ const Login = () => {
                                 )}
                             </button>
                         </div>
+                        {errorMessage && (
+                            <div className="error-message">
+                                {errorMessage}
+                            </div>
+                        )}
                     </div>
                     <div className="register-link-container">
                         <span>Don't have an account? </span>
