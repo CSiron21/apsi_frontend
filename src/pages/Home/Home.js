@@ -4,12 +4,20 @@ import { supabase } from '../../services/SupabaseClient';
 import './Home.css';
 
 function Home() {
-  const DOWNLOAD_LINK = 'https://drive.google.com/drive/folders/1I5RleE_zAGvwh-JOqYaizVX6wfFkm-Di';
   const navigate = useNavigate();
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
     navigate('/');
+  };
+
+  const downloadApk = () => {
+    const link =  document.createElement('a');
+    link.href = 'flexfit.apk';
+    link.download = 'flexfit.apk';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   // Helper component for navigation to DRY up the code
@@ -18,19 +26,19 @@ function Home() {
       <div className="ff-brand" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <img src="/flexfit_logo.png" alt="FlexFit logo" className="ff-logo" />
         <span>FlexFit</span>
-        <button
-          className="ff-btn logout"
-          onClick={handleLogout}
-        >
-          Logout
-        </button>
+        <a className="ff-btn logout" onClick={handleLogout}>Logout</a>
       </div>
       <div className="ff-actions">
         <a className="ff-btn ghost" href="#features">Features</a>
         <a className="ff-btn ghost" href="#how-it-works">How it works</a>
         <Link className="ff-btn ghost" to="/guide">User Guide</Link>
         <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
-        <a className="ff-btn primary" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
+        <a className="ff-btn primary" onClick={
+          (e) => {
+            e.preventDefault();
+            downloadApk();
+          }
+        }>Download</a>
       </div>
     </nav>
   );
@@ -47,7 +55,12 @@ function Home() {
               AI-powered guidance using MoveNet skeletal tracking and 1D CNNs to help you lift safer and smarter.
             </p>
             <div className="ff-cta">
-              <a className="ff-btn primary lg" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download the App</a>
+              <a className="ff-btn primary lg" href='#' onClick={
+                (e) => {
+                  e.preventDefault();
+                  downloadApk();
+                }
+              }>Download the App</a>
               <a className="ff-btn ghost lg" href="#summary">Learn more</a>
             </div>
             <div className="ff-metrics">
@@ -138,7 +151,12 @@ function Home() {
           <div className="ff-container band">
             <h2>Ready to lift smarter?</h2>
             <p>Download FlexFit and get AI guidance for safer, stronger training.</p>
-            <a className="ff-btn primary lg" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download FlexFit</a>
+            <a className="ff-btn primary lg" href='#' onClick={
+              (e) => {
+                e.preventDefault();
+                downloadApk();
+              }
+              }>Download FlexFit</a>
           </div>
         </section>
       </main>
@@ -151,7 +169,12 @@ function Home() {
             <a href="#how-it-works">How it works</a>
             <Link to="/visuals">Visuals</Link>
             <Link to="/guide">User Guide</Link>
-            <a href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
+            <a href='#' onClick={
+              (e) => {
+                e.preventDefault();
+                downloadApk();
+              }
+            }>Download</a>
           </div>
         </div>
       </footer>

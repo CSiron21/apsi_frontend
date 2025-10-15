@@ -1,7 +1,7 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { loginUser } from '../../services/SupabaseClient';
+import { loginUser, supabase } from '../../services/SupabaseClient';
 import './Login.css';
 
 const Login = () => {
@@ -9,7 +9,25 @@ const Login = () => {
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
+    const [checkingSession, setCheckingSession] = useState(true);
     const navigate = useNavigate();
+
+    useEffect (() => {
+        const handleSession = async () => {
+            const {data: { session }} = await supabase.auth.getSession();
+            if (session) {
+                console.log('Active session found. User is already logged in.');
+                navigate('/home', {replace: true});
+            } else {
+                await supabase.auth.signOut();
+                console.log('No active session found. User signed out.');
+            }
+            setCheckingSession(false);
+        };
+
+        handleSession();
+    }, [navigate]);
+
 
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -29,6 +47,14 @@ const Login = () => {
     const handleRegister = () => {
         navigate('/register');
     };
+
+    if (checkingSession) {
+        return (
+            <div className="loading-screen">
+                <img src="/flexfit_loading.gif" alt="Loading..." style={{ width: 120, height: 120 }} />
+            </div>
+        );
+    }
 
 
     return (

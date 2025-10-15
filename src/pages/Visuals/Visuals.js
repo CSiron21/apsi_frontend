@@ -1,22 +1,43 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { HashLink } from 'react-router-hash-link';
+import { supabase } from '../../services/SupabaseClient';
 import './Visuals.css';
 
 function Visuals() {
-  const DOWNLOAD_LINK = 'https://drive.google.com/drive/folders/1I5RleE_zAGvwh-JOqYaizVX6wfFkm-Di';
+    const navigate = useNavigate();
+
+    const downloadApk = () => {
+        const link =  document.createElement('a');
+        link.href = 'flexfit.apk';
+        link.download = 'flexfit.apk';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    };
+
+    const handleLogout = async () => {
+        await supabase.auth.signOut();
+        navigate('/');
+    };
 
   const Navigation = () => (
     <nav className="ff-nav">
         <div className="ff-brand">
             <img src="/flexfit_logo.png" alt="FlexFit logo" className="ff-logo" />
             <span>FlexFit</span>
+            <a className="ff-btn logout" onClick={handleLogout}>Logout</a>
         </div>
         <div className="ff-actions">
             <HashLink className="ff-btn ghost" to="/home#features">Features</HashLink>
             <HashLink className="ff-btn ghost" to="/home#how-it-works">How it works</HashLink>
             <Link className="ff-btn ghost" to="/guide">User Guide</Link>
             <Link className="ff-btn ghost" to="/visuals">Visuals</Link>
-            <a className="ff-btn primary" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
+            <a className="ff-btn primary" href='#' onClick={
+            (e) => {
+                e.preventDefault();
+                downloadApk();
+            }
+            }>Download</a>
         </div>
     </nav>
   );
@@ -63,7 +84,12 @@ function Visuals() {
             <div className="ff-container band">
                 <h2>Ready to explore the technology?</h2>
                 <p>Download FlexFit and experience AI-powered form correction.</p>
-                <a className="ff-btn primary lg" href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download FlexFit</a>
+                <a className="ff-btn primary lg" href='#' onClick={
+                (e) => {
+                    e.preventDefault();
+                    downloadApk();
+                }
+                }>Download FlexFit</a>     
             </div>
         </section>
 
@@ -75,7 +101,12 @@ function Visuals() {
                     <HashLink to="home#how-it-works">How it works</HashLink>
                     <Link to="/visuals">Visuals</Link>
                     <Link to="/guide">User Guide</Link>
-                    <a href={DOWNLOAD_LINK} target="_blank" rel="noreferrer">Download</a>
+                    <a href='#' onClick={
+                    (e) => {
+                        e.preventDefault();
+                        downloadApk();
+                    }
+                    }>Download</a>
                 </div>
             </div>
         </footer>
